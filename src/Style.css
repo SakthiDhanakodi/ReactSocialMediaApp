@@ -1,0 +1,118 @@
+/* General Page Styling */
+body {
+  background: #e6f7fb;
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Header Section */
+header {
+  background: linear-gradient(to right, #3ab3f0, #2d9cdb);
+  color: white;
+  text-align: center;
+  padding: 25px 0;
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border-radius: 0 0 25px 25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Navbar Styling */
+nav {
+  background-color: #222;
+  padding: 12px 0;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  border-radius: 0 0 15px 15px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #3ab3f0;
+}
+
+/* Search Section */
+.search-section {
+  background-color: #222;
+  padding: 25px 30px;
+  border-radius: 12px;
+  margin: 30px auto;
+  width: 90%;
+  max-width: 850px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.search-section label {
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 1rem;
+  margin-left: 5px;
+}
+
+.search-section input {
+  width: 100%;
+  max-width: 600px;
+  padding: 12px 16px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 2px solid #3ab3f0;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.search-section input:focus {
+  border-color: #2d9cdb;
+  box-shadow: 0 0 8px rgba(45, 156, 219, 0.4);
+}
+
+/* Post Container */
+.post {
+  background-color: white;
+  margin: 25px auto;
+  width: 90%;
+  max-width: 850px;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.post:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.post a {
+  color: #007acc;
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+.post a:hover {
+  text-decoration: underline;
+}
+
+.post time {
+  color: gray;
+  font-size: 0.85rem;
+}
+
+.post p {
+  margin-top: 10px;
+  line-height: 1.6;
+  font-size: 1rem;
+  color: #333;
+}

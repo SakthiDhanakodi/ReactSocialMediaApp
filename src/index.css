@@ -1,0 +1,501 @@
+/* *{
+  margin:0;
+  padding: 0;
+  box-shadow: border-box;
+}
+html{
+  font-size: 14px;
+}
+body{
+  min-height: 100vh;
+  font-family: 'open Sans',sans-serif;
+  -webkit-font-smoothing:antialiased ;
+  -moz-osx-font-smoothing:grayscale;
+  display: flex;
+  background-color: #cfefef;
+}
+#root{
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.App{
+  width: 100%;
+  max-width: 800px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  border: 1px solid #333;
+  box-shadow: 0px 0px 15px gray;
+}
+.Header , .Footer{
+  width: 100%;
+  background-color: #66d8f5;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.Header h1{
+  font-size: 1.5rem;
+}
+.Header svg{
+  font-size: 2rem;
+}
+.Footer{
+  padding: 0.75rem;
+  display: grid;
+  place-content: center;
+}
+.Nav{
+  width: 100%;
+  background-color: #333;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+.searchForm{
+  width: 80%;
+  padding: 1rem 0 0 0.75rem;
+}
+.searchForm input[type="text"]{
+  font-family: 'Open Sans',sans-serif;
+  width: 100%;
+  min-height: 48px;
+  font-size: 1rem;
+  padding: 0.25rem;
+  border-radius: 0.25rem;
+  outline: none;
+}
+.searchForm label{
+  position: absolute;
+  left: -99999px;
+}
+.Nav ul{
+  color: #ffff;
+  list-style-type: none;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+.Nav li{
+  padding: 1rem;
+}
+.Nav li:hover,
+.Nav li:focus{
+  padding: 1rem;
+}
+.Nav li a{
+  color: #ffff;
+  text-decoration: none;
+}
+.Nav li:hover,
+.Nav li:focus,
+.Nav li:hover a,
+.Nav li:focus a{
+  background-color: #eee;
+  color: #333;
+}
+.Nav li:hover a,
+.Nav li:focus a{
+  cursor: pointer;
+}
+.Home, .NewPost, .PostPage, .About, .Missing{
+  width: 100%;
+  flex-grow: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  background-color: #ffff;
+}
+.post{
+  margin-top: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid lightgray;
+}
+.Home .post a{
+  text-decoration: none;
+}
+.Home .post a,
+.Home .post a:visited{
+  color: #000;
+}
+.post:first-child{
+  margin-top: 0;
+}
+.post:last-child{
+  border-bottom: none;
+}
+.postDate{
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+}
+.postBody{
+  margin: 1rem 0;
+}
+.newPostForm{
+  display: flex;
+  flex-direction: column;
+}
+.newPostForm label{
+  margin-top: 1rem;
+}
+.newPostForm input[type='text'],
+.newPostForm textarea{
+  font-family: 'Open Sans',sans-serif;
+  width: 100%;
+  min-height: 48px;
+  font-size: 1rem;
+  padding: 0.25rem;
+  border-radius: 0.25rem;
+  margin-right: 0.25rem;
+  outline: none;
+}
+.newPostForm textarea{
+  height: 100px;
+}
+.newPostForm button{
+  margin-top: 1rem;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 10px;
+  padding: 0.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.Missing h2, .PostPage h2,
+.Missing p, .PostPage p{
+  margin-bottom: 1rem;
+}
+.PostPage button{
+  height: 48px;
+  min-width: 48px;
+  border-radius: 0.25rem;
+  padding: 0.5rem;
+  font-size: 1rem;
+  background-color: red;
+  color: #ffff;
+  cursor: pointer;
+}
+.statusMsg{
+  margin-top: 2rem;
+}
+@media only screen and (min-width:610px){
+  html{
+    font-size: 22px;
+  }
+  
+  .Header h1{
+    font-size: 2rem;
+  }
+
+  .Nav{
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .Nav ul{
+    text-align: right;
+  }
+  
+  .Nav li:hover,
+  .Nav li:focus,
+  .Nav li:hover a,
+  .Nav li:focus a{
+    background-color: #eee;
+    color: #333;
+  }
+  .searchForm{
+    width: 50%;
+    padding: .5rem 0;
+  }
+  .searchForm input[type="text"]{
+    margin-left: 0.5rem;
+  }
+  .newPostForm textarea{
+    height: 300px;
+  }
+}
+
+@media only screen and (min-width: 992px){
+  
+  .Header svg{
+    font-size: 3rem;
+  }
+} */
+
+
+
+
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 14px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  background: linear-gradient(135deg, #e0f7f9, #d0f0f6);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 1rem;
+}
+
+/* Root */
+#root {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  justify-content: center;
+}
+
+/* App Container */
+.App {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+/* Header */
+.Header {
+  background: linear-gradient(90deg, #66d8f5, #4abef5);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 2rem;
+  text-shadow: 1px 1px rgba(0, 0, 0, 0.2);
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  box-shadow: 0px 3px 15px rgba(0,0,0,0.1);
+}
+
+/* Navigation */
+.Nav {
+  background-color: #333;
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 2rem;
+  border-radius: 0 0 10px 10px;
+}
+
+.Nav ul {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+.Nav li a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.Nav li a:hover {
+  background-color: #fff;
+  color: #333;
+  transform: translateY(-2px);
+}
+
+/* Search Form */
+.searchForm {
+  margin-bottom: 0.5rem;
+}
+
+.searchForm input[type="text"] {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  border-radius: 25px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.searchForm input[type="text"]:focus {
+  border-color: #4abef5;
+  box-shadow: 0 0 12px rgba(74, 190, 245, 0.4);
+}
+
+/* Pages */
+.Home, .NewPost, .PostPage, .About, .Missing {
+  padding: 2rem;
+  flex-grow: 1;
+  background-color: #fafafa;
+  border-radius: 0 0 15px 15px;
+  margin: 1rem;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  overflow-y: auto;
+}
+
+/* Posts */
+.post {
+  border: 1px solid #e0e0e0;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  background-color: #fff;
+}
+
+.post:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.post h2 {
+  margin-bottom: 0.5rem;
+  color: #333;
+  font-weight: 700;
+}
+
+.postDate {
+  font-size: 0.8rem;
+  color: #999;
+}
+
+.postBody {
+  margin-top: 1rem;
+  line-height: 1.6;
+  color: #404140;
+}
+
+/* New Post Form */
+.newPostForm {
+  display: flex;
+  flex-direction: column;
+}
+
+.newPostForm label {
+  margin-top: 1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.newPostForm input[type="text"],
+.newPostForm textarea {
+  padding: 0.75rem 1rem;
+  border-radius: 15px;
+  border: 1px solid #ccc;
+  margin-top: 0.25rem;
+  outline: none;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.newPostForm input[type="text"]:focus,
+.newPostForm textarea:focus {
+  border-color: #4abef5;
+  box-shadow: 0 0 10px rgba(74, 190, 245, 0.2);
+}
+
+.newPostForm textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.newPostForm button {
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 25px;
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  background-color: #4abef5;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.newPostForm button:hover {
+  background-color: #66d8f5;
+  transform: translateY(-2px);
+}
+
+/* PostPage Button */
+.PostPage button {
+  background-color: #f44336;
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.PostPage button:hover {
+  background-color: #e53935;
+  transform: translateY(-2px);
+}
+
+/* Footer */
+.Footer {
+  background: linear-gradient(90deg, #66d8f5, #4abef5);
+  color: #fff;
+  text-align: center;
+  padding: 1.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+  box-shadow: 0px -3px 15px rgba(0,0,0,0.1);
+  margin-top: auto;
+}
+
+/* Responsive Design */
+@media only screen and (min-width: 768px) {
+  .Nav {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .searchForm {
+    width: 40%;
+  }
+
+  .Home, .NewPost, .PostPage, .About, .Missing {
+    padding: 2rem 3rem;
+  }
+
+  .newPostForm textarea {
+    min-height: 250px;
+  }
+}
+
+@media only screen and (min-width: 1200px) {
+  .App {
+    max-width: 1200px;
+  }
+
+  .Header {
+    font-size: 2.2rem;
+  }
+
+  .Footer {
+    font-size: 1.1rem;
+  }
+}
