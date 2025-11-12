@@ -4,8 +4,9 @@ import PostLayout from "../PostLayout"
 import {format} from "date-fns"
 import api from "../api/poste"
 import Editpost from "../api/Editpost"
-import useWindoSize from "../hookes/UseWindoSize"
-import useAxiosFetch from "../hookes/useAxiosFetch"
+// import useWindoSize from "../hooks/useWindowSize"
+import useWindowSize from "../hooks/useWindowSize";
+import useAxiosFetch from "../hooks/useAxiosFetch"
 import { useNavigate } from "react-router-dom"
 import { Children, createContext, useEffect , useState } from "react";
 
@@ -21,7 +22,7 @@ export const DataProvider = ({ children }) => {
       const [editTitle,setEditTitle]=useState('')
       const [editBody,setEditBody]=useState('')
       const navigate =useNavigate()
-      const {width}=useWindoSize()
+      const {width}=useWindowSize()
       const {data, fetchError, isLoading}= useAxiosFetch('http://localhost:3500/posts')
     
       useEffect(()=>{
@@ -91,34 +92,6 @@ export const DataProvider = ({ children }) => {
         }}>
            ({children}) 
         </DataContext.Provider>
-
-  //       return (
-  // <DataContext.Provider
-  //   value={{
-  //     width,
-  //     search,
-  //     setSearch,
-  //     searchResults,
-  //     fetchError,
-  //     isLoading,
-  //     handleSubmit,
-  //     postTitle,
-  //     setPostTitle,
-  //     postBody,
-  //     setPostBody,
-  //     posts,
-  //     handleEdit,
-  //     editTitle,
-  //     setEditTitle,
-  //     editBody,
-  //     setEditBody,
-  //     handleDelet
-  //   }}
-  // >
-  //   {children}
-  // </DataContext.Provider>
-// )
-
     )
 }
 
